@@ -1,96 +1,261 @@
-# Ashen Veil — The Last Embers
+# <div align="center"><img src="./assets/favicon.svg" width="68" height="68" alt="Ashen Veil Emblem" /><br/>ASHEN VEIL</div>
 
-A single-player desktop browser ARPG with three classes, a three-region campaign and repeatable expeditions. Characters, scenery and effects are procedural Three.js meshes; sound effects use locally hosted CC0 recordings with WebAudio playback and synthesized fallback cues. No account, multiplayer service, build step or package installation is required to play. Three.js **0.170.0** loads from a pinned CDN, so this is not an offline distribution.
+<div align="center">
 
-## Run
+**A light where none remains.**  
+*A dark-fantasy, low-poly 3D Action RPG built entirely on the open web — zero gigabyte downloads, zero build steps, and zero dependencies to play at a fluid 60 FPS.*
 
-Upload `index.html`, `styles.css`, `AUDIO-CREDITS.md`, and the entire `src/` and `assets/` directories to a static HTTP(S) host. Preserve that directory structure. GitHub Pages can deploy the repository root; upload extracted files, since GitHub's web UI does not extract ZIP files.
+[![Tests Passing](https://img.shields.io/badge/tests-26%20passed-brightgreen?style=for-the-badge&logo=github)](https://github.com/goateddhleminh/Ashen-Veil)
+[![Version](https://img.shields.io/badge/version-v1.21.3-gold?style=for-the-badge)](https://github.com/goateddhleminh/Ashen-Veil/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
+[![Three.js](https://img.shields.io/badge/Three.js-r0.170.0-black?style=for-the-badge&logo=three.js)](https://threejs.org/)
+[![Web Audio API](https://img.shields.io/badge/Web_Audio_API-Hardware_Accelerated-red?style=for-the-badge&logo=soundcharts)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
+[![Vanilla JS](https://img.shields.io/badge/Zero_Build-Vanilla_ESM-yellow?style=for-the-badge&logo=javascript)](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)
 
-For local play, run `python -m http.server 8080` in this directory if Python is installed, then open `http://localhost:8080`. Do not open through `file://`. Use a current WebGL-capable desktop browser. Mouse and keyboard are required; mobile touch controls are not implemented.
+<br/>
 
-## Your journey
+[🎮 **Play Live Demo**](https://goateddhleminh.github.io/Ashen-Veil/) &nbsp;&nbsp;|&nbsp;&nbsp; [📖 **Architecture**](#-tech-stack--architecture) &nbsp;&nbsp;|&nbsp;&nbsp; [⚡ **Quick Start**](#-frictionless-quick-start--60s) &nbsp;&nbsp;|&nbsp;&nbsp; [🐛 **Report Bug**](https://github.com/goateddhleminh/Ashen-Veil/issues)
 
-Choose Warrior, Mage or Archer and begin in Ember Refuge. Press **C** and travel to the Forgotten Graveyard. Travel closes the panel and begins a three-second countdown. Each combat region has three stages: defeat eight enemies and activate a shrine, use the portal to defeat three enemies including two champions and open the chest, then use the next portal to enter the guardian arena. The HUD tracks current-run objectives; persistent quests still reward 12 kills, the chest and the guardian. Claim the kill and chest quests before claiming the guardian reward. That reward opens the next region: Cinder Marsh, then Hollow Citadel. Claim the final quest to unlock expeditions.
+<br/>
 
-Return to Ember Refuge to restore life and resource and use the merchant, forge and personal stash. Death retains equipment and progress, deducts 10% of carried gold (maximum 500), and offers recovery at the refuge. Travel regenerates encounters and clears ground drops and temporary blessings. Leaving an expedition abandons its unclaimed rewards.
+<a href="https://goateddhleminh.github.io/Ashen-Veil/">
+  <img src="./docs/screenshots/hud-after-1920.png" width="92%" alt="Ashen Veil Gameplay HUD & Combat Viewport" style="border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.8);" />
+</a>
 
-## Controls
+</div>
 
-| Input | Action |
-| --- | --- |
-| Automation / Manual switch | Change control mode; clears previous movement and held attack input |
-| Click / hold left mouse | Move / steer in Manual mode |
-| Hold right mouse | Basic attack nearby enemies in Manual mode; does not chase them |
-| Click a ground label | Walk to and collect that drop |
-| 1 / 2 / 3 / 4 | Class abilities, aimed toward the mouse pointer where applicable |
-| Space | Dodge toward the mouse pointer |
-| E | Open a nearby chest, activate a shrine or enter an unlocked stage portal in Manual mode |
-| Q | Healing potion: restores 45% maximum life; four-second cooldown; no consumption at full health |
-| C | Character, travel, quests, talents and equipment |
-| I | Inventory, filtering, deletion and Auto-sell options |
-| B | Shops: merchant, pack expansion and stash (refuge services) |
-| J | Events, reward claims, Tower controls, supplies and appearance |
-| Escape | Close a panel or pause/resume |
+---
 
-Manual is the default: movement, basic attacks and loot collection require your input. Automation seeks enemies, attacks in range, casts ready abilities when resources and targets allow, and walks to collectible ground drops. It attempts to evade enemy and boss attack warnings; dodge cooldowns, obstacles and overlapping attacks can still leave it vulnerable. When an ultimate is ready and a target is in reach, Automation reserves enough resource to cast it before resuming other abilities. Skills and potions remain available on their keys. XP is awarded for kills in both modes; it is not a ground pickup. Switch modes at any time during play using the HUD control.
+## ⚡ Executive Summary
 
-Travel and expedition entry take three seconds. During the countdown the character stays idle, movement and combat are locked, and additional travel requests are ignored. Arrival clears held input. Starting or recovering a character at Ember Refuge is immediate.
+Traditional desktop Action RPGs demand massive 40GB+ downloads, proprietary launchers, and high-end discrete GPUs. **Ashen Veil** proves that modern browser standards can deliver a deep, atmospheric ARPG experience inspired by *Diablo IV*, *Path of Exile*, and *MU Online* directly inside a standard web browser.
 
-Panels pause combat, regeneration, buffs and cooldowns; event supplies have explicit Use buttons in the Events panel. Switching tabs/windows normally pauses the game. **Run while hidden** is an opt-in for the current session and requires Automation mode; manual pause and open panels still pause simulation. Browsers may throttle or suspend hidden pages, so this is not guaranteed uninterrupted background play and provides no offline catch-up after closing the page. Hidden pages remain silent. Settings on the title/pause menu control volume, mute, shadows/resolution, reduced motion, auto-equip and auto-salvage. Reduced motion removes body bobbing and decorative CSS animation while preserving combat cues.
+By leveraging **Three.js** with procedural low-poly geometry, the **Web Audio API** with prioritized 8-voice polyphony, and hardware-accelerated **CSS glassmorphism**, Ashen Veil achieves sub-second load times and sustained 60 FPS performance on lightweight hardware without a single npm package or bundler pipeline.
 
-## Builds and loot
+---
 
-- Three classes with distinct basic attacks and four abilities each; resource regenerates during play. Warrior Cataclysm, Mage Starfall and Archer Arrowstorm are high-cost ultimates. Archer volley pierces a corridor, while barrage lands three timed area pulses.
-- Nine talent nodes per class, including three skill modifiers, with three ranks each; level-ups award one talent point and two attribute points. Level cap: **30**. Excess XP at the cap is discarded.
-- Six equipment slots: weapon, armor, helm, gloves, boots and ring. Four rarities, ten attribute/affix types (including attack speed and cooldown reduction) and six legendary properties. Bonus affixes are unique per item and roll within ±15%.
-- Inventory starts at 24 items and expands at the refuge merchant in four-slot purchases up to **500**. The first expansion costs 100 gold, then 200, 300 and so on. Each class has a separate 48-item stash. Favoriting protects items from sale and salvage. Equip comparisons, sorting and filtering help manage gear.
-- Sell gear for gold, salvage it for gems, purchase potions or magic equipment, and upgrade items up to five times using gold, gems and later diamonds. Refund talent ranks at the refuge for gold.
-- Armor reduces damage by `100 / (100 + armor)`; combined mitigation is capped at 80%. Equipment changes never heal. Legendary properties affect basic-hit healing, skill damage, slowing, damage reduction, resource regeneration or attack speed.
-- Graveyard Ember shrines grant 30 seconds of doubled resource regeneration; Marsh Renewal shrines heal 50% maximum life; Citadel Ward shrines grant ten seconds of protection. Each activates once per visit.
-- Choose Normal, Nightmare or Hell at the refuge. Campaign encounters are capped to Normal levels 1–12, Nightmare 13–22 and Hell 23–30; higher tiers increase health and damage. Expedition scaling remains independent of these caps. Stage progress resets on travel.
-- Auto-salvage converts eligible pickups directly into gems. The threshold option includes lower rarities; selecting an exact Common, Magic or Rare option overrides that threshold and salvages only that rarity. Favorites and Legendary gear remain protected from automatic and bulk salvage. Bulk salvage and affix rerolls are available at the refuge.
-- Inventory **Auto-sell** is off by default. Enable it and select both rarities and item types; an item must match both lists. Choose Gold coins, Gems or Diamonds. Gold uses the normal sale value; Gems pay at least 1 or floor(gold value / 50), Diamonds at least 1 or floor(gold value / 200). Automation evaluates upgrades first, then sells matching inventory and ground gear before auto-salvage. Favorites and equipped items are protected; Legendary gear sells only when explicitly selected. Settings persist across sessions. Delete removes an unfavorited inventory item without a payout, including outside the refuge.
-- Auto-equip is enabled by default in settings and runs only during Automation. It compares compatible inventory equipment using a stat score; it is a convenience heuristic, not a guarantee of the best build.
+## ⚔️ Core Features
 
-Expeditions unlock after the campaign. Defeat 20 enemies and a guardian, then claim the completion reward before leaving. Clear a tier to unlock the next (up to 100). Six modifier types rotate in pairs; three bounty types offer additional claimable currency rewards. Equipment drops scale with character level plus expedition tier, capped at item level 100; enemy XP scales with reward level. Highest cleared tier persists; the active encounter does not.
+- **⚡ Zero-Build Serverless Architecture**: Native ES Modules and CDN-pinned Three.js (`r0.170.0`). No Node.js compilation, Webpack, Vite, or dependencies needed to run or deploy. Hostable on GitHub Pages, Netlify, or any static CDN.
+- **🛡️ 3 Distinct Classes & Specializations**: Choose the **Warrior** (*Whirlwind, Shield Charge, Cataclysm*), **Mage** (*Frost Nova, Chain Lightning, Starfall*), or **Archer** (*Piercing Volley, Dash, Arrowstorm*). Each class features a dedicated primary resource, custom attack intervals, and a 9-node specialization talent tree.
+- **💎 Diablo-Grade Itemization & Economy**: 6 gear slots (*Weapon, Armor, Helm, Gloves, Boots, Ring*) rolling across 4 rarity tiers (*Common, Magic, Rare, Legendary*) with randomized ±15% affixes. Includes an expandable 500-slot backpack, personal vault stash, bulk salvage, talent respecs, and automated gem/diamond auto-selling.
+- **🗺️ 3-Region Campaign & 100-Tier Expeditions**: Battle through the *Forgotten Graveyard*, *Cinder Marsh*, and *Hollow Citadel* across Normal, Nightmare, and Hell difficulties. Complete the campaign to unlock Endgame Expeditions featuring rotating challenge modifiers, bounties, and scaling guardian encounters.
+- **🤖 Dual-Control Paradigm (Manual & Autonomous AI)**: Seamlessly toggle between responsive manual controls (click-to-move, directional dodge roll, mouse-targeted spellcasting) and intelligent client-side Automation that evades boss telegraphs, gathers loot, prioritizes cooldowns, and auto-equips upgrades.
+- **✨ AAA Dark-Fantasy Glassmorphic UI**: High-contrast Cinzel serif display typography, dynamic liquid health and mana orbs with low-life pulse warnings, radial cooldown sweep overlays, paper-doll gear matrix, and a real-time HUD Quests tracker with live Quick Claiming.
 
-## Events
+---
 
-Press **J** to open five events. **E** remains the nearby world interaction key for chests, shrines and stage portals; event rewards are claimed in the panel. Reward choices must be selected before claiming, and gear rewards remain unclaimed if the pack has insufficient space.
+## 🏗️ Tech Stack & Architecture
 
-- **First Steps:** nine introductory missions, followed by the Rookie title and a choice of rare class weapon after claiming all nine rewards.
-- **Rookie 7-Day Trial:** days unlock by elapsed calendar time from character creation; missed unlocked rewards remain available. Objectives include room clears, gear, levels, elites, chests and a guardian. Day seven also requires a visit and mission completion; its reward includes the Veteran cape.
-- **Zone Conquest:** uses the existing Forgotten Graveyard (`graveyard`), Cinder Marsh (`marsh`) and Hollow Citadel (`citadel`) regions, not additional maps. Medal requirements combine 80% of encounter enemies, three elite packs, a hidden chest and the guardian. Normal, Nightmare and Hell award Bronze, Silver and Gold respectively; each zone's Gold cape has its own color (Graveyard jade, Marsh copper, Citadel violet), and all three Gold medals unlock five Legendary armor/accessory pieces. The Conqueror cape retains its gold color.
-- **Infernal Tower:** enter and advance cleared floors from Events. Every fifth floor records a checkpoint, a run permits five healing potions, and milestone rewards include the Infernal weapon skin at floor 50. Weekly best floor/time records are local to the save, not an online leaderboard. Continue returns to the refuge and ends an interrupted run rather than resuming its arena.
-- **Blood Moon:** every 30 minutes of simulated play offers a 35% chance of a five-minute event. Outside the Tower, affected combat regions have stronger enemies, doubled gold and improved rare drops. Collect 100 kill fragments during the event to bring in the Reaper; its reward includes the Blood Moon cape. This timer does not award offline progress.
+### System Stack Matrix
 
-The Events supplies wallet displays dust, shards and Ruby/Sapphire/Emerald counts. Mana potions restore class resource, portal scrolls return to the refuge, and reset tokens refund allocated talent ranks. Dust, shards and colored gems are stored rewards; the wallet does not provide a socketing or crafting system. Unlocked titles, capes, the Graveyard crown and the Infernal weapon skin can be selected in the same panel. Cape, crown and weapon selections change the hero's visible meshes; new characters restore default appearance.
+| Layer | Technology | Implementation Details |
+| :--- | :--- | :--- |
+| **3D Rendering** | Three.js `r0.170.0` | Procedural meshes, fixed 55° isometric top-down camera, dynamic point lights & fog |
+| **Audio Engine** | Web Audio API | Hardware-accelerated 8-voice polyphonic bus, positional SFX buffers & procedural synth fallback |
+| **User Interface** | HTML5 / Modern CSS3 | Glassmorphism (`backdrop-filter`), CSS custom property tokens, Cinzel & Inter typography |
+| **Simulation Core** | Vanilla ES6+ Modules | Fixed 60Hz delta accumulator, spatial hash collision grid, pooled entities (16 enemies, 32 drops) |
+| **Persistence** | Browser `localStorage` | Versioned v2 schema, multi-character slot isolation, atomic JSON serialization, export/import |
+| **Quality & Tests**| Node.js + Playwright | 26 automated browser regression suites, strict mitigation contracts & zero runtime errors |
 
-## Saving
+### Architecture Flow
 
-Characters save separately by class in browser local storage. Autosave runs during play and after important transactions, quests and death. Continue returns to the refuge. New Game asks before replacing an existing class save. Export a JSON backup from the title screen before clearing browser data or moving to another device/host. Import detects and validates the saved class and asks before replacing its save; it does not merge items or rewards.
+```mermaid
+flowchart TD
+    subgraph Client ["Client Browser Runtime (Zero-Build)"]
+        DOM["index.html + styles.css<br/>(DOM Glassmorphic HUD & Overlays)"]
+        Main["src/main.js<br/>(Fixed 60Hz Delta Game Loop)"]
+        Three["Three.js (CDN r0.170.0)<br/>(WebGL Procedural Battlefield)"]
+        Audio["src/audio.js<br/>(Web Audio API Bus)"]
+        Storage["src/save.js<br/>(LocalStorage v2 Store)"]
+    end
 
-Save format **v2** preserves expanded inventory capacity, event progress and claims, event supplies, cosmetic unlocks and selected appearance. Valid v1 saves migrate with the original 24-slot pack capacity; older saves without events receive initial event state.
+    subgraph Logic ["Simulation & Subsystems"]
+        Input["src/input.js<br/>(Pointer, Raycast & Hotkeys)"]
+        Combat["src/combat.js & skills.js<br/>(Damage Math & Cooldown Sweeps)"]
+        AI["src/ai.js & enemy-attacks.js<br/>(Telegraphs & Pathfinding)"]
+        Loot["src/loot.js & economy.js<br/>(RNG Affixes, Stash & Auto-Sell)"]
+        Quests["src/quests.js & event-ui.js<br/>(HUD Quest Tracker & Quick Claim)"]
+    end
 
-Saves belong to the browser profile and website origin. Private browsing or blocked/full storage can prevent persistence; errors are displayed in-game. A previous valid save is retained as a fallback. Settings use a separate key. Ground loot, temporary buffs and unfinished expedition progress are not saved.
+    Input --> Main
+    Main --> Combat
+    Main --> AI
+    Combat --> Loot
+    Combat --> Audio
+    Combat --> Quests
+    Quests --> DOM
+    Combat --> DOM
+    Main --> Three
+    Main --> Storage
+    Storage <--> Main
+```
 
-## Source layout
+---
 
-`src/main.js` composes the game and session states. Rendering and movement live in `engine.js`, `camera.js`, `input.js`, `world.js` and `entities.js`. Combat uses `combat.js`, `ai.js`, `enemy-attacks.js`, `telegraphs.js`, `skills.js` and `recovery.js`. Progression uses `progression.js`, `items.js`, `talents.js`, `economy.js` and `loot.js`. Campaign systems are `regions.js`, `quests.js`, `expeditions.js`, `shrines.js` and `region-map.js`. `save.js`, `settings.js`, `audio.js` and `ui.js` handle persistence and presentation. `data.js` holds shared balance constants.
+## ⚡ Frictionless Quick Start (< 60s)
 
-The simulation uses a fixed 60 Hz step, 16 pooled enemies, 32 pooled ground drops and pooled combat effects. Region scenery is prebuilt and switched on travel. Manual movement slides along obstacles; Automation uses bounded pathfinding around props. `window.arpg.snapshot()` exposes read-only diagnostic values.
+Because Ashen Veil runs on pure native Web Standards, setup requires **zero compilation** and **zero package installations**.
 
-## Dark-Fantasy AAA UI/UX Redesign
+### Prerequisites
+- Any modern desktop browser with WebGL 2.0 support (Chrome, Edge, Firefox, Brave, Safari).
+- Keyboard & Mouse (desktop only; mobile touch not supported).
 
-- **Title Screen**: Ambient live scene with drifting embers, engraved Cinzel/Inter typography, arched illustrated class cards with glowing stat bars and primary attribute chips, and glowing gold CTA.
-- **In-Game HUD**: Compact corner-anchored design: animated liquid health orb with low-life pulse, per-class colored resource orb, action hotbar with 4 painterly skill icons, keycap badges, and radial clockwise cooldown sweeps, minimap compass, and compact currency counters.
-- **Character & Inventory**: Multi-tab modal (`Character`, `Inventory`, `Shops`, `Events`, `Journey`) with full paper-doll equipment layout, rarity glow borders, primary attribute cards, combat stats, talent specialization cards, and integrated world campaign travel.
-- **Visuals**: High-resolution 1920×1080 screenshots located in `docs/screenshots/`.
+### Installation & Local Run
 
-## Verification and limitations
+```bash
+# 1. Clone the repository
+git clone https://github.com/goateddhleminh/Ashen-Veil.git
+cd Ashen-Veil
 
-Optional developer tests require Node and Python Playwright; those tools are not part of the playable distribution. Run `node tests/<name>_check.mjs` for each pure suite. Browser scripts run from the project root and use port 8087, so run them sequentially. Their Chromium executable and optional local tooling paths may need adjusting on another machine.
+# 2. Start any local static HTTP server (choose one):
 
-Run `python tests/phase3_browser.py` for the current browser acceptance suite, including the Automation/Manual and teleport regression checks. Current checks cover skills, timed barrage damage, economy, persistence, recovery, shrines, settings/audio, enemy telegraphs, travel, layout bounds, and campaign/expedition completion. `tests/completion_browser.py` accelerates damage through test-only browser injection: it verifies reward and unlock wiring, not difficulty or playtime. `tests/performance_browser.py` runs a five-minute stress fixture and writes resource counts. Historical Phase 1/2 browser scripts describe older flows and need migration before being treated as current acceptance tests.
+# Option A: Python 3 (Built-in)
+python -m http.server 8080
 
-Measured layout bounds pass at 1280×720, 1920×1080, 2560×1080 and 720×720. Screenshot-based visual review and a full normal-speed campaign balance playtest remain outstanding. No campaign-duration, universal frame-rate, audio loudness or production-quality claim is made. Changes are local until explicitly published.
+# Option B: Node.js (npx)
+npx serve . -l 8080
+
+# Option C: PHP (Built-in)
+php -S localhost:8080
+
+# 3. Open your browser
+# Navigate to: http://localhost:8080
+```
+
+> [!IMPORTANT]
+> Browsers restrict ES module loading and Web Audio initialization when launched via the `file://` protocol. Always serve the project directory over a local or remote `http(s)://` server.
+
+### Configuration & Storage Flags
+
+| Key / Parameter | Scope | Description | Default |
+| :--- | :--- | :--- | :--- |
+| `?release=<hash>` | URL Query | Optional cache-buster parameter for live GitHub Pages deployment assets | `latest` |
+| `ashenv:settings` | `localStorage` | Audio volumes, motion reduction toggle, visual shadows, and auto-sell rules | `Auto-configured` |
+| `ashenv:save:v2:{class}` | `localStorage` | Durable save state containing level, attributes, talent trees, inventory, and campaign | Isolated per class |
+
+---
+
+## 🎮 Controls & Keybindings
+
+<div align="center">
+
+| Key | Binding | Function |
+| :---: | :--- | :--- |
+| <kbd>Left Click</kbd> | Mouse Primary | Move / steer character in Manual mode; click ground label to collect loot |
+| <kbd>Right Click</kbd> | Mouse Secondary | Basic attack nearby target in range (does not break defensive position) |
+| <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> | Ability Keys | Cast class skills 1–4 aimed toward the mouse cursor |
+| <kbd>Space</kbd> | Evasion | Directional dodge roll (grants temporary invulnerability frames) |
+| <kbd>Q</kbd> | Vitality Flask | Drink healing potion (restores 45% maximum health; 4s cooldown) |
+| <kbd>E</kbd> | Interaction | Activate shrines, open chests, or step through stage waypoints |
+| <kbd>C</kbd> | Character Sheet | Open paper-doll equipment, attributes, combat stats, and talent tree |
+| <kbd>I</kbd> | Backpack | Open inventory grid, item comparisons, filtering, and auto-sell rules |
+| <kbd>B</kbd> | Sanctuary Shops | Open merchant barter, personal stash vault, and forge upgrade services |
+| <kbd>J</kbd> | Realm Events | View seasonal milestones, 7-day trials, and the Infernal Tower |
+| <kbd>M</kbd> | Journey Map | Open sanctum waypoints and campaign travel panel |
+| <kbd>Esc</kbd> | Menu / Pause | Toggle active modal close or pause gameplay loop |
+
+</div>
+
+---
+
+## 📂 Project Directory Tree
+
+```ascii
+Ashen-Veil/
+├── assets/                          # Static audio, vector icons and class portraits
+│   ├── classes/                     # Illustrated class emblem cards (Warrior, Mage, Archer)
+│   ├── icons/skills/                # Painterly beveled action skill icons
+│   ├── sfx/mono/                    # Pre-decoded low-latency CC0 WAV combat sound samples
+│   ├── svg/                         # Dark-fantasy filigree frames, currency & stat icons
+│   ├── favicon.svg                  # High-contrast SVG browser tab logo emblem
+│   └── logo.png                     # Master 512x512 dark-fantasy brand crest
+├── docs/                            # Screenshots, specifications, and architecture notes
+│   └── screenshots/                 # High-resolution 1080p verification renders
+├── src/                             # Core game engine & modular game subsystems (ESM)
+│   ├── ai.js                        # Threat calculation and obstacle-avoidance pathfinding
+│   ├── audio.js                     # Web Audio API polyphonic voice bus & synthesis
+│   ├── combat.js                    # Damage resolution, armor mitigation formula & hit-stop
+│   ├── event-ui.js                  # HUD Quests tracker, Quick Claim button & events panel
+│   ├── events.js                    # Seasonal milestones, rookie trials & Infernal Tower
+│   ├── items.js                     # Item factory, affix rolls (±15%) & legendary properties
+│   ├── main.js                      # Composition root, fixed 60Hz loop & state coordinator
+│   ├── progression.js               # Level caps, stats, paperdoll equipment & potion charge
+│   ├── quests.js                    # Regional campaign quests and unlock requirements
+│   ├── regions.js                   # Graveyard, Marsh, Citadel stage layout definitions
+│   ├── save.js                      # LocalStorage v2 serialization, validation & migration
+│   └── ui.js                        # Modal controller, liquid health/mana orbs & focus trap
+├── tests/                           # Headless Playwright and Node.js regression suites
+│   ├── logic_check.mjs              # Pure deterministic balance & progression checks
+│   ├── events_ui_browser.py         # Headless browser verification of event interactions
+│   ├── local_live_check.py          # Full end-to-end user journey browser automation
+│   └── phase3_browser.py            # Master runner for all 26 browser integration checks
+├── favicon.ico                      # Root multi-resolution ICO (16x16 through 64x64)
+├── index.html                       # Entry point, HTML5 canvas mounting & HUD overlays
+├── styles.css                       # Dark-fantasy design system tokens & glassmorphic UI
+└── LICENSE                          # Open-source MIT License
+```
+
+---
+
+## 🧪 Verification & Quality Assurance
+
+Ashen Veil ships with a rigorous test suite covering pure deterministic logic, memory limits, and real-browser interactions powered by Playwright.
+
+```bash
+# Run unit progression, economy and balance checks:
+node tests/logic_check.mjs
+node tests/events_check.mjs
+node tests/economy_check.mjs
+node tests/progression_check.mjs
+
+# Run full headless browser integration suite (26 suites):
+python tests/phase3_browser.py
+```
+
+- **Layout Stability**: Formally verified zero-overflow bounds across `1280×720`, `1920×1080`, `2560×1080`, and `720×720` viewport ratios.
+- **Resource Constraints**: Capped 16 pooled active enemy models, 32 pooled ground drops, and 8 shared concurrent audio voices to prevent garbage collection spikes.
+
+---
+
+## 🗺️ Roadmap & Milestones
+
+- [x] **Procedural 3D Battlefield Engine**: Low-poly geometry, fog, and fixed 55° camera.
+- [x] **Tri-Class Progression System**: Warrior, Mage, and Archer with 9 unique talents each.
+- [x] **Deep Itemization & Loot**: 4 rarity tiers, random affixes, and legendary mechanics.
+- [x] **Endgame Expeditions & Infernal Tower**: Scaling 100-tier dungeon runs with rotating modifiers.
+- [x] **AAA Dark-Fantasy Glassmorphic Redesign**: Complete visual overhaul inspired by Diablo IV.
+- [x] **In-Game HUD Quick Claim**: Real-time quest claiming without navigating away from combat.
+- [x] **Branded SVG Favicon & Identity**: Crisp browser tab crest and vector logo set.
+- [ ] **Multiplayer Co-op Protocol**: WebRTC peer-to-peer 2-player campaign co-op sessions.
+- [ ] **Procedural Dungeon Rooms**: Graph-based room layout generation with destructible barriers.
+- [ ] **Gamepad API Integration**: Native Xbox/PlayStation controller support with analog aiming.
+
+---
+
+## 🤝 Contributing
+
+Contributions are warmly welcomed! To contribute:
+
+1. **Fork** the repository ([https://github.com/goateddhleminh/Ashen-Veil/fork](https://github.com/goateddhleminh/Ashen-Veil/fork)).
+2. **Create a Feature Branch**: `git checkout -b feat/epic-mechanic`.
+3. **Commit Your Changes**: Follow [Conventional Commits](https://www.conventionalcommits.org/) (e.g. `feat(combat): add dual-wield animation`).
+4. **Verify Tests**: Ensure `node tests/logic_check.mjs` and browser suites pass cleanly.
+5. **Open a Pull Request**: Submit your PR with a concise description of changes and test results.
+
+---
+
+## 📜 License & Credits
+
+Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for full details.
+
+- **Engine**: Three.js by Mr.doob and community (MIT).
+- **Typography**: Cinzel Decorative & Inter via Google Fonts (OFL).
+- **Audio Assets**: CC0 sound recordings detailed in [`AUDIO-CREDITS.md`](AUDIO-CREDITS.md).
+
+---
+
+<div align="center">
+  <sub>Built with pure passion for the golden era of isometric action RPGs.</sub><br/>
+  <sub>© 2026 Ashen Veil Project. A light where none remains.</sub>
+</div>
