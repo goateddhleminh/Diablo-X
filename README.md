@@ -14,11 +14,11 @@
 
 <br/>
 
-[🎮 **Play Live Demo**](https://goateddhleminh.github.io/Diablo-X/) &nbsp;&nbsp;|&nbsp;&nbsp; [📖 **Architecture**](#-tech-stack--architecture) &nbsp;&nbsp;|&nbsp;&nbsp; [⚡ **Quick Start**](#-frictionless-quick-start--60s) &nbsp;&nbsp;|&nbsp;&nbsp; [🐛 **Report Bug**](https://github.com/goateddhleminh/Diablo-X/issues)
+[🎮 **Play Live Demo**](https://diablo-x-goateddhleminh.vercel.app) &nbsp;&nbsp;|&nbsp;&nbsp; [📖 **Architecture**](#-tech-stack--architecture) &nbsp;&nbsp;|&nbsp;&nbsp; [⚡ **Quick Start**](#-frictionless-quick-start--60s) &nbsp;&nbsp;|&nbsp;&nbsp; [🐛 **Report Bug**](https://github.com/goateddhleminh/Diablo-X/issues)
 
 <br/>
 
-<a href="https://goateddhleminh.github.io/Diablo-X/">
+<a href="https://diablo-x-goateddhleminh.vercel.app">
   <img src="./docs/screenshots/hud-after-1920.png" width="92%" alt="Diablo X Gameplay HUD & Combat Viewport" style="border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.8);" />
 </a>
 
