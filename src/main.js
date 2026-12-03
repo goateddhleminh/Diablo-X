@@ -61,7 +61,7 @@ try {
     const result = exportSave(classId);
     if (!result.ok) { ui.announce(result.error); return; }
     const url = URL.createObjectURL(new Blob([result.text], { type: 'application/json' }));
-    const link = document.createElement('a'); link.href = url; link.download = `ashen-veil-${classId}.json`; link.click();
+    const link = document.createElement('a'); link.href = url; link.download = `diablo-x-${classId}.json`; link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   async function uploadSave(file) {

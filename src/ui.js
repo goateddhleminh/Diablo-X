@@ -762,7 +762,7 @@ export class UI {
     if (this.nodes['class-selection']) this.nodes['class-selection'].hidden = state !== 'ready';
 
     const copy = {
-      ready: ['A light where none remains', 'ASHEN VEIL', 'Choose your calling and begin in Ember Refuge.\nOpen Character to travel, track quests and claim rewards. Defeat three guardians to unlock expeditions.', 'Begin journey', 'Manual: left click to move · Hold right mouse to attack · E Interact · 1/2/3/4 Skills · Space Dodge · C Character · I Inventory · B Shops · Q Potion'],
+      ready: ['A light where none remains', 'DIABLO X', 'Choose your calling and begin in Ember Refuge.\nOpen Character to travel, track quests and claim rewards. Defeat three guardians to unlock expeditions.', 'Begin journey', 'Manual: left click to move · Hold right mouse to attack · E Interact · 1/2/3/4 Skills · Space Dodge · C Character · I Inventory · B Shops · Q Potion'],
       paused: ['A moment between shadows', 'THE VEIL WAITS', 'Rest your weapon, wanderer.\nThe world will be here when you return.', 'Resume journey', 'Your journey is paused.'],
       dead: ['Even embers fall to ash', 'YOU HAVE FALLEN', 'Return to Ember Refuge with your equipment and progress intact.\nDeath costs 10% of carried gold, up to 500 gold.', 'Return to refuge', 'Active encounters and expedition progress reset.'],
     }[state];

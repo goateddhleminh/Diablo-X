@@ -1,12 +1,12 @@
-# <div align="center"><img src="./assets/favicon.svg" width="68" height="68" alt="Ashen Veil Emblem" /><br/>ASHEN VEIL</div>
+# <div align="center"><img src="./assets/favicon.svg" width="68" height="68" alt="Diablo X Emblem" /><br/>DIABLO X</div>
 
 <div align="center">
 
 **A light where none remains.**  
 *A dark-fantasy, low-poly 3D Action RPG built entirely on the open web — zero gigabyte downloads, zero build steps, and zero dependencies to play at a fluid 60 FPS.*
 
-[![Tests Passing](https://img.shields.io/badge/tests-26%20passed-brightgreen?style=for-the-badge&logo=github)](https://github.com/goateddhleminh/Ashen-Veil)
-[![Version](https://img.shields.io/badge/version-v1.21.3-gold?style=for-the-badge)](https://github.com/goateddhleminh/Ashen-Veil/releases)
+[![Tests Passing](https://img.shields.io/badge/tests-26%20passed-brightgreen?style=for-the-badge&logo=github)](https://github.com/goateddhleminh/Diablo-X)
+[![Version](https://img.shields.io/badge/version-v1.21.3-gold?style=for-the-badge)](https://github.com/goateddhleminh/Diablo-X/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
 [![Three.js](https://img.shields.io/badge/Three.js-r0.170.0-black?style=for-the-badge&logo=three.js)](https://threejs.org/)
 [![Web Audio API](https://img.shields.io/badge/Web_Audio_API-Hardware_Accelerated-red?style=for-the-badge&logo=soundcharts)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
@@ -14,12 +14,12 @@
 
 <br/>
 
-[🎮 **Play Live Demo**](https://goateddhleminh.github.io/Ashen-Veil/) &nbsp;&nbsp;|&nbsp;&nbsp; [📖 **Architecture**](#-tech-stack--architecture) &nbsp;&nbsp;|&nbsp;&nbsp; [⚡ **Quick Start**](#-frictionless-quick-start--60s) &nbsp;&nbsp;|&nbsp;&nbsp; [🐛 **Report Bug**](https://github.com/goateddhleminh/Ashen-Veil/issues)
+[🎮 **Play Live Demo**](https://goateddhleminh.github.io/Diablo-X/) &nbsp;&nbsp;|&nbsp;&nbsp; [📖 **Architecture**](#-tech-stack--architecture) &nbsp;&nbsp;|&nbsp;&nbsp; [⚡ **Quick Start**](#-frictionless-quick-start--60s) &nbsp;&nbsp;|&nbsp;&nbsp; [🐛 **Report Bug**](https://github.com/goateddhleminh/Diablo-X/issues)
 
 <br/>
 
-<a href="https://goateddhleminh.github.io/Ashen-Veil/">
-  <img src="./docs/screenshots/hud-after-1920.png" width="92%" alt="Ashen Veil Gameplay HUD & Combat Viewport" style="border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.8);" />
+<a href="https://goateddhleminh.github.io/Diablo-X/">
+  <img src="./docs/screenshots/hud-after-1920.png" width="92%" alt="Diablo X Gameplay HUD & Combat Viewport" style="border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.8);" />
 </a>
 
 </div>
@@ -28,9 +28,9 @@
 
 ## ⚡ Executive Summary
 
-Traditional desktop Action RPGs demand massive 40GB+ downloads, proprietary launchers, and high-end discrete GPUs. **Ashen Veil** proves that modern browser standards can deliver a deep, atmospheric ARPG experience inspired by *Diablo IV*, *Path of Exile*, and *MU Online* directly inside a standard web browser.
+Traditional desktop Action RPGs demand massive 40GB+ downloads, proprietary launchers, and high-end discrete GPUs. **Diablo X** proves that modern browser standards can deliver a deep, atmospheric ARPG experience inspired by *Diablo IV*, *Path of Exile*, and *MU Online* directly inside a standard web browser.
 
-By leveraging **Three.js** with procedural low-poly geometry, the **Web Audio API** with prioritized 8-voice polyphony, and hardware-accelerated **CSS glassmorphism**, Ashen Veil achieves sub-second load times and sustained 60 FPS performance on lightweight hardware without a single npm package or bundler pipeline.
+By leveraging **Three.js** with procedural low-poly geometry, the **Web Audio API** with prioritized 8-voice polyphony, and hardware-accelerated **CSS glassmorphism**, Diablo X achieves sub-second load times and sustained 60 FPS performance on lightweight hardware without a single npm package or bundler pipeline.
 
 ---
 
@@ -95,7 +95,7 @@ flowchart TD
 
 ## ⚡ Frictionless Quick Start (< 60s)
 
-Because Ashen Veil runs on pure native Web Standards, setup requires **zero compilation** and **zero package installations**.
+Because Diablo X runs on pure native Web Standards, setup requires **zero compilation** and **zero package installations**.
 
 ### Prerequisites
 - Any modern desktop browser with WebGL 2.0 support (Chrome, Edge, Firefox, Brave, Safari).
@@ -105,8 +105,8 @@ Because Ashen Veil runs on pure native Web Standards, setup requires **zero comp
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/goateddhleminh/Ashen-Veil.git
-cd Ashen-Veil
+git clone https://github.com/goateddhleminh/Diablo-X.git
+cd Diablo-X
 
 # 2. Start any local static HTTP server (choose one):
 
@@ -162,7 +162,7 @@ php -S localhost:8080
 ## 📂 Project Directory Tree
 
 ```ascii
-Ashen-Veil/
+Diablo-X/
 ├── assets/                          # Static audio, vector icons and class portraits
 │   ├── classes/                     # Illustrated class emblem cards (Warrior, Mage, Archer)
 │   ├── icons/skills/                # Painterly beveled action skill icons
@@ -200,7 +200,7 @@ Ashen-Veil/
 
 ## 🧪 Verification & Quality Assurance
 
-Ashen Veil ships with a rigorous test suite covering pure deterministic logic, memory limits, and real-browser interactions powered by Playwright.
+Diablo X ships with a rigorous test suite covering pure deterministic logic, memory limits, and real-browser interactions powered by Playwright.
 
 ```bash
 # Run unit progression, economy and balance checks:
@@ -237,7 +237,7 @@ python tests/phase3_browser.py
 
 Contributions are warmly welcomed! To contribute:
 
-1. **Fork** the repository ([https://github.com/goateddhleminh/Ashen-Veil/fork](https://github.com/goateddhleminh/Ashen-Veil/fork)).
+1. **Fork** the repository ([https://github.com/goateddhleminh/Diablo-X/fork](https://github.com/goateddhleminh/Diablo-X/fork)).
 2. **Create a Feature Branch**: `git checkout -b feat/epic-mechanic`.
 3. **Commit Your Changes**: Follow [Conventional Commits](https://www.conventionalcommits.org/) (e.g. `feat(combat): add dual-wield animation`).
 4. **Verify Tests**: Ensure `node tests/logic_check.mjs` and browser suites pass cleanly.
@@ -257,5 +257,5 @@ Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for full details
 
 <div align="center">
   <sub>Built with pure passion for the golden era of isometric action RPGs.</sub><br/>
-  <sub>© 2026 Ashen Veil Project. A light where none remains.</sub>
+  <sub>© 2026 Diablo X Project. A light where none remains.</sub>
 </div>
